@@ -66,6 +66,87 @@ document.querySelectorAll('.video-carousel').forEach((carousel) => {
   updateCarousel()
 })
 
+const journeyCarousel = document.querySelector('.journey-carousel')
+if (journeyCarousel) {
+  const track = journeyCarousel.querySelector('.journey-gallery')
+  const slides = Array.from(track.children)
+  const previous = journeyCarousel.querySelector('.journey-prev')
+  const next = journeyCarousel.querySelector('.journey-next')
+  const toggle = journeyCarousel.querySelector('.journey-toggle')
+  const count = journeyCarousel.querySelector('.journey-count')
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  let playing = !reducedMotion.matches
+  let hovering = false
+  let focused = false
+  let visible = !('IntersectionObserver' in window)
+
+  const getLayout = () => {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0
+    const step = slides[0].getBoundingClientRect().width + gap
+    const shown = Math.max(1, Math.min(slides.length, Math.floor((track.clientWidth + gap + 1) / step)))
+    const lastIndex = slides.length - shown
+    const index = Math.max(0, Math.min(lastIndex, Math.round(track.scrollLeft / step)))
+    return { step, shown, lastIndex, index }
+  }
+  const updateCount = () => {
+    const { shown, index } = getLayout()
+    const first = String(index + 1).padStart(2, '0')
+    const last = String(index + shown).padStart(2, '0')
+    count.textContent = `${shown > 1 ? `${first}–${last}` : first} / ${String(slides.length).padStart(2, '0')}`
+  }
+  const updateToggle = () => {
+    toggle.hidden = reducedMotion.matches
+    toggle.textContent = playing ? 'Pause' : 'Play'
+    toggle.setAttribute('aria-label', `${playing ? 'Pause' : 'Start'} automatic photo rotation`)
+  }
+  const goTo = (index) => {
+    const { step, lastIndex } = getLayout()
+    track.scrollTo({ left: Math.max(0, Math.min(lastIndex, index)) * step, behavior: reducedMotion.matches ? 'auto' : 'smooth' })
+  }
+  const stopRotation = () => {
+    playing = false
+    updateToggle()
+  }
+  previous.addEventListener('click', () => {
+    const { index, lastIndex } = getLayout()
+    stopRotation()
+    goTo(index === 0 ? lastIndex : index - 1)
+  })
+  next.addEventListener('click', () => {
+    const { index, lastIndex } = getLayout()
+    stopRotation()
+    goTo(index >= lastIndex ? 0 : index + 1)
+  })
+  toggle.addEventListener('click', () => {
+    playing = !playing
+    updateToggle()
+  })
+  track.addEventListener('pointerdown', stopRotation)
+  track.addEventListener('wheel', stopRotation, { passive: true })
+  track.addEventListener('keydown', stopRotation)
+  track.addEventListener('scroll', updateCount, { passive: true })
+  journeyCarousel.addEventListener('mouseenter', () => { hovering = true })
+  journeyCarousel.addEventListener('mouseleave', () => { hovering = false })
+  journeyCarousel.addEventListener('focusin', () => { focused = true })
+  journeyCarousel.addEventListener('focusout', (event) => { focused = journeyCarousel.contains(event.relatedTarget) })
+  window.addEventListener('resize', updateCount)
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) playing = false
+    updateToggle()
+  })
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting }, { threshold: 0.25 }).observe(journeyCarousel)
+  }
+  window.setInterval(() => {
+    if (!playing || hovering || focused || !visible || document.hidden || reducedMotion.matches) return
+    const { index, lastIndex } = getLayout()
+    goTo(index >= lastIndex ? 0 : index + 1)
+  }, 6000)
+  journeyCarousel.classList.add('is-enhanced')
+  updateToggle()
+  updateCount()
+}
+
 if (document.querySelector('.hero')) {
   import('./animations.js').then(({ initAnimations }) => initAnimations()).catch(() => {
     // The page remains usable if the optional animation module cannot load.
