@@ -9,7 +9,7 @@
   </head>
   <body class="editorial-site briefs-site">
     <header class="site-header editorial-header">
-      <a class="brand" href="/" aria-label="Jacqueline Wanjiku Waihenya, home"><span class="brand-mark">JW<span>.</span></span><span class="brand-name">JACQUELINE WANJIKU<br />WAIHENYA</span></a>
+      <a class="brand" href="/" aria-label="Jacqueline Wanjiku Waihenya, home"><span class="brand-mark">JW<span>.</span></span><span class="brand-name"><span>JACQUELINE WANJIKU</span><span class="brand-surname" aria-hidden="true"><span>W</span><span>A</span><span>I</span><span>H</span><span>E</span><span>N</span><span>Y</span><span>A</span></span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr-only">Toggle navigation</span></button>
       <nav id="site-nav" class="site-nav" aria-label="Main navigation"><a href="/#about">About</a><a href="/#work">Areas of focus</a><a href="/#vision">The vision</a><a href="/blogs/">Blog</a><a href="/videos/" aria-current="page">Videos</a><a class="nav-cta" href="/#connect">The journey</a></nav>
     </header>
@@ -24,14 +24,152 @@
       <section class="briefs-collection" aria-labelledby="videos-heading">
         <div class="briefs-inner">
           <div class="briefs-section-heading"><div><p class="briefs-kicker">THE VIDEO COLLECTION</p><h2 id="videos-heading">Watch the briefs</h2></div></div>
+
+          <form class="collection-search" role="search" aria-label="Search videos" data-item="video" hidden>
+            <label class="sr-only" for="collection-query">Search videos</label>
+            <div class="collection-search-field">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+              <input id="collection-query" type="search" name="q" placeholder="Search videos" />
+              <button type="reset" hidden>Clear</button>
+            </div>
+            <span class="collection-count" role="status">2 videos</span>
+          </form>
           <div class="briefs-list">
             <article class="brief-card">
               <div class="brief-player"><video controls preload="metadata" playsinline poster="/assets/campaign-intro-poster.jpg" aria-label="Campaign introduction by Jacqueline Wanjiku Waihenya"><source src="/assets/Campaign_Intro.mp4" type="video/mp4" />Your browser does not support embedded video. <a href="/assets/Campaign_Intro.mp4">Download the campaign introduction.</a></video></div>
-              <div class="brief-description"><p class="briefs-kicker">INTRODUCTION <span>·</span> 1 MIN 47 SEC</p><h3>Campaign introduction</h3><p>Get to know Jacqueline Wanjiku Waihenya and the journey behind her commitment to justice and service.</p><div class="brief-author">JACQUELINE WANJIKU WAIHENYA<br /><span>ADVOCATE OF THE HIGH COURT OF KENYA</span></div></div>
+              <div class="brief-description"><p class="briefs-kicker">INTRODUCTION <span>·</span> 1 MIN 47 SEC</p><h3>Campaign introduction</h3><p>Get to know Jacqueline Wanjiku Waihenya and the journey behind her commitment to justice and service.</p><div class="brief-author">JACQUELINE WANJIKU WAIHENYA<br /><span>ADVOCATE OF THE HIGH COURT OF KENYA</span></div>
+                <div class="brief-actions">
+                  <button type="button" class="brief-comments" aria-expanded="false" aria-controls="discussion-campaign-introduction">
+                    <span class="brief-comment-icon">
+                      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/></svg>
+                      <sup class="brief-comment-count"></sup>
+                    </span>
+                    Comments<span class="sr-only"> on Campaign introduction</span></button>
+                  <button type="button" disabled>
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M5 13v7h14v-7"/></svg>
+                    Share<span class="sr-only"> Campaign introduction</span></button>
+                </div>
+              </div>
+
+      <section class="discussion" id="discussion-campaign-introduction" aria-labelledby="comments-campaign-introduction" hidden>
+        <header class="discussion-header">
+          <h4 id="comments-campaign-introduction">Comments <span>(3)</span></h4>
+          <span class="discussion-preview">Sample discussion</span>
+        </header>
+        <div class="comment-composer">
+          <label><span class="sr-only">Write a comment…</span><textarea rows="2" placeholder="Write a comment…"></textarea></label>
+          <button type="button" disabled>Post comment</button>
+        </div>
+        <ol class="comment-list">
+          <li class="comment">
+            <span class="comment-avatar" aria-hidden="true">AM</span>
+            <div class="comment-body">
+              <div class="comment-byline"><strong>Amina M.</strong><span>Yesterday</span></div>
+              <p>I would love to hear more about the first case that drew you to this work.</p>
+              <details class="comment-reply"><summary>Reply<span class="sr-only"> to Amina M.</span></summary>
+                <div class="comment-composer">
+          <label><span class="sr-only">Reply to Amina M.</span><textarea rows="2" placeholder="Reply to Amina M."></textarea></label>
+          <button type="button" disabled>Post reply</button>
+        </div>
+              </details>
+              <ol class="comment-replies" aria-label="Replies"><li class="comment">
+            <span class="comment-avatar" aria-hidden="true">DK</span>
+            <div class="comment-body">
+              <div class="comment-byline"><strong>Daniel K.</strong><span>Yesterday</span></div>
+              <p>That would make a good topic for the next brief, especially for students starting out.</p>
+              <details class="comment-reply"><summary>Reply<span class="sr-only"> to Daniel K.</span></summary>
+                <div class="comment-composer">
+          <label><span class="sr-only">Reply to Daniel K.</span><textarea rows="2" placeholder="Reply to Daniel K."></textarea></label>
+          <button type="button" disabled>Post reply</button>
+        </div>
+              </details>
+            </div>
+          </li></ol>
+            </div>
+          </li>
+          <li class="comment">
+            <span class="comment-avatar" aria-hidden="true">GN</span>
+            <div class="comment-body">
+              <div class="comment-byline"><strong>Grace N.</strong><span>Today</span></div>
+              <p>The short format works for me. I could watch the whole introduction on my commute.</p>
+              <details class="comment-reply"><summary>Reply<span class="sr-only"> to Grace N.</span></summary>
+                <div class="comment-composer">
+          <label><span class="sr-only">Reply to Grace N.</span><textarea rows="2" placeholder="Reply to Grace N."></textarea></label>
+          <button type="button" disabled>Post reply</button>
+        </div>
+              </details>
+            </div>
+          </li>
+        </ol>
+      </section>
             </article>
             <article class="brief-card">
               <div class="brief-player"><video controls preload="metadata" playsinline aria-label="State of the Judiciary video"><source src="/assets/State_Of_Judiciary.mp4" type="video/mp4" />Your browser does not support embedded video. <a href="/assets/State_Of_Judiciary.mp4">Download the State of the Judiciary video.</a></video></div>
-              <div class="brief-description"><p class="briefs-kicker">WAIHENYA BRIEFS</p><h3>State of the Judiciary</h3><div class="brief-author">JACQUELINE WANJIKU WAIHENYA<br /><span>ADVOCATE OF THE HIGH COURT OF KENYA</span></div></div>
+              <div class="brief-description"><p class="briefs-kicker">WAIHENYA BRIEFS</p><h3>State of the Judiciary</h3><div class="brief-author">JACQUELINE WANJIKU WAIHENYA<br /><span>ADVOCATE OF THE HIGH COURT OF KENYA</span></div>
+                <div class="brief-actions">
+                  <button type="button" class="brief-comments" aria-expanded="false" aria-controls="discussion-judiciary-video">
+                    <span class="brief-comment-icon">
+                      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 14a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3z"/></svg>
+                      <sup class="brief-comment-count"></sup>
+                    </span>
+                    Comments<span class="sr-only"> on State of the Judiciary</span></button>
+                  <button type="button" disabled>
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-4 4 4-4 4 4M5 13v7h14v-7"/></svg>
+                    Share<span class="sr-only"> State of the Judiciary</span></button>
+                </div>
+              </div>
+
+      <section class="discussion" id="discussion-judiciary-video" aria-labelledby="comments-judiciary-video" hidden>
+        <header class="discussion-header">
+          <h4 id="comments-judiciary-video">Comments <span>(3)</span></h4>
+          <span class="discussion-preview">Sample discussion</span>
+        </header>
+        <div class="comment-composer">
+          <label><span class="sr-only">Write a comment…</span><textarea rows="2" placeholder="Write a comment…"></textarea></label>
+          <button type="button" disabled>Post comment</button>
+        </div>
+        <ol class="comment-list">
+          <li class="comment">
+            <span class="comment-avatar" aria-hidden="true">AM</span>
+            <div class="comment-body">
+              <div class="comment-byline"><strong>Amina M.</strong><span>Yesterday</span></div>
+              <p>Could the next video walk through one of the figures from the report?</p>
+              <details class="comment-reply"><summary>Reply<span class="sr-only"> to Amina M.</span></summary>
+                <div class="comment-composer">
+          <label><span class="sr-only">Reply to Amina M.</span><textarea rows="2" placeholder="Reply to Amina M."></textarea></label>
+          <button type="button" disabled>Post reply</button>
+        </div>
+              </details>
+              <ol class="comment-replies" aria-label="Replies"><li class="comment">
+            <span class="comment-avatar" aria-hidden="true">DK</span>
+            <div class="comment-body">
+              <div class="comment-byline"><strong>Daniel K.</strong><span>Yesterday</span></div>
+              <p>The waiting time for a hearing would be a good place to start.</p>
+              <details class="comment-reply"><summary>Reply<span class="sr-only"> to Daniel K.</span></summary>
+                <div class="comment-composer">
+          <label><span class="sr-only">Reply to Daniel K.</span><textarea rows="2" placeholder="Reply to Daniel K."></textarea></label>
+          <button type="button" disabled>Post reply</button>
+        </div>
+              </details>
+            </div>
+          </li></ol>
+            </div>
+          </li>
+          <li class="comment">
+            <span class="comment-avatar" aria-hidden="true">GN</span>
+            <div class="comment-body">
+              <div class="comment-byline"><strong>Grace N.</strong><span>Today</span></div>
+              <p>I appreciated having the open letter to read alongside this video.</p>
+              <details class="comment-reply"><summary>Reply<span class="sr-only"> to Grace N.</span></summary>
+                <div class="comment-composer">
+          <label><span class="sr-only">Reply to Grace N.</span><textarea rows="2" placeholder="Reply to Grace N."></textarea></label>
+          <button type="button" disabled>Post reply</button>
+        </div>
+              </details>
+            </div>
+          </li>
+        </ol>
+      </section>
             </article>
           </div>
           <div class="briefs-explore"><p>Continue the conversation.</p><a href="/blogs/">Explore Waihenya Tidbits</a></div>

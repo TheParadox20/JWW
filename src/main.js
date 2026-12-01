@@ -21,6 +21,58 @@ document.querySelectorAll('.site-nav a').forEach((link) => {
 
 document.querySelector('#year').textContent = new Date().getFullYear()
 
+document.querySelectorAll('.brief-comments').forEach((button) => {
+  const discussion = document.getElementById(button.getAttribute('aria-controls'))
+  const count = discussion.querySelectorAll('.comment').length
+  button.querySelector('.brief-comment-count').textContent = count ? String(count) : ''
+  discussion.querySelector('.discussion-header h4 span').textContent = `(${count})`
+
+  button.addEventListener('click', () => {
+    discussion.hidden = !discussion.hidden
+    button.setAttribute('aria-expanded', String(!discussion.hidden))
+  })
+})
+
+document.querySelectorAll('.collection-search').forEach((form) => {
+  const input = form.elements.q
+  const clear = form.querySelector('[type="reset"]')
+  const count = form.querySelector('[role="status"]')
+  const item = form.dataset.item
+  const entries = Array.from(form.closest('section').querySelectorAll('article'), (card) => {
+    const description = card.querySelector('.brief-description') ?? card
+    const fields = description.querySelectorAll('h3, p, .journal-kicker, .feature-meta')
+    const text = Array.from(fields, (field) => field.innerText).join(' ').toLowerCase()
+    return { card, text }
+  })
+
+  function filterEntries() {
+    const words = input.value.toLowerCase().trim().split(/\s+/)
+    let matches = 0
+    for (const { card, text } of entries) {
+      const visible = words.every((word) => text.includes(word))
+      if (!visible && !card.hidden) card.querySelector('video')?.pause()
+      card.hidden = !visible
+      if (visible) matches++
+    }
+    count.textContent = matches ? `${matches} ${item}${matches === 1 ? '' : 's'}` : `No ${item}s found`
+    clear.hidden = !input.value
+  }
+
+  form.hidden = false
+  input.addEventListener('input', filterEntries)
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    filterEntries()
+  })
+  form.addEventListener('reset', (event) => {
+    event.preventDefault()
+    input.value = ''
+    filterEntries()
+    input.focus()
+  })
+  filterEntries()
+})
+
 document.querySelectorAll('.video-carousel').forEach((carousel) => {
   const track = carousel.querySelector('.video-carousel-track')
   const slides = Array.from(track.children)
